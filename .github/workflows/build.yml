@@ -30,7 +30,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-          cache: pip
 
       - name: Install build dependencies
         run: |
@@ -64,8 +63,7 @@ jobs:
           fi
 
       - name: Create PSI animation base ROM
-        run: |
-          make check_rom check_checksum create_base_rom
+        run: make check_rom check_checksum create_base_rom
 
       - name: Expand base ROM to 4 MB
         run: |
@@ -76,8 +74,7 @@ jobs:
         run: make compile_sound_driver
 
       - name: Compile MaternalBound Redux at CCScript offset F31000
-        run: |
-          coilsnake-cli compile --ccscript-offset=F31000 Project/ PSIAnimsBase.sfc "Mother 2.sfc"
+        run: coilsnake-cli compile --ccscript-offset=F31000 Project/ PSIAnimsBase.sfc "Mother 2.sfc"
 
       - name: Generate debug symbols
         run: make create_debug_symbols
@@ -88,16 +85,16 @@ jobs:
       - name: Create BPS patch
         run: make create_both_patches
 
-      - name: Save build logs
+      - name: Save build information
         if: always()
         run: |
           mkdir -p build-logs
           {
             echo "Commit: $GITHUB_SHA"
             echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-            echo "ROM SHA-1 expected: d67a8ef36ef616bc39306aa1b486e1bd3047815a"
+            echo "Expected ROM SHA-1: d67a8ef36ef616bc39306aa1b486e1bd3047815a"
             if [[ -f EarthBound.sfc ]]; then
-              echo "ROM SHA-1 actual: $(sha1sum EarthBound.sfc | awk '{print $1}')"
+              echo "Actual ROM SHA-1: $(sha1sum EarthBound.sfc | awk '{print $1}')"
             fi
             if [[ -f PSIAnimsBase.sfc ]]; then
               echo "Expanded base ROM size: $(stat -c%s PSIAnimsBase.sfc) bytes"
