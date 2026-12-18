@@ -37,7 +37,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential make
           python -m pip install --upgrade pip
-          python -m pip install git+https://github.com/pk-hack/CoilSnake.git
+          python -m pip install git+https://github.com/pk-hack/CoilSnake.git@0f9668ca3dd87154e6bc63cc16b2f3b576a40554
           chmod +x Binaries/flips Binaries/asar
 
       - name: Prepare and verify clean EarthBound ROM
