@@ -27,17 +27,25 @@ jobs:
           path: rom-source
           persist-credentials: false
 
+      - name: Check out latest CoilSnake
+        uses: actions/checkout@v4
+        with:
+          repository: pk-hack/CoilSnake
+          path: coilsnake-source
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
-      - name: Install build dependencies
+      - name: Install build dependencies and compile CoilSnake
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential make
           python -m pip install --upgrade pip
-          python -m pip install git+https://github.com/pk-hack/CoilSnake.git@0f9668ca3dd87154e6bc63cc16b2f3b576a40554
+          echo "Building CoilSnake commit: $(git -C coilsnake-source rev-parse HEAD)"
+          python -m pip install ./coilsnake-source
           chmod +x Binaries/flips Binaries/asar
 
       - name: Prepare and verify clean EarthBound ROM
