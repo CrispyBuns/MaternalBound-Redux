@@ -23,7 +23,7 @@ jobs:
         with:
           repository: CrispyBuns/CLEAN-EBROM
           ref: main
-          token: ${{ secrets.GH_ROM_TOKEN }}
+          token: ${{ secrets.MB_ROM_TOKEN }}
           path: rom-source
           persist-credentials: false
 
