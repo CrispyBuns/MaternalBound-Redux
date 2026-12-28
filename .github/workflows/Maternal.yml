@@ -27,10 +27,11 @@ jobs:
           path: rom-source
           persist-credentials: false
 
-      - name: Check out latest CoilSnake
+      - name: Check out CoilSnake at pinned commit
         uses: actions/checkout@v4
         with:
           repository: pk-hack/CoilSnake
+          ref: ge23e5cbaa
           path: coilsnake-source
           persist-credentials: false
 
